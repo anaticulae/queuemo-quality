@@ -8,43 +8,45 @@ CURDIR := $(CURDIR)
 
 NAME = queuemo-quality
 IMAGE := $(NAME):$(VERSION)
-IMAGE_NAME_DEV := ghcr.io/anaticulae/$(IMAGE)-dev
+IMAGE_PROD := ghcr.io/anaticulae/$(IMAGE)
+IMAGE_DEV := $(IMAGE_PROD)-dev
 
 docker-build:
-	docker build -f env/dev/Dockerfile -t $(IMAGE_NAME_DEV) .
-	docker build -f Dockerfile -t $(IMAGE_NAME_DEV) .
+	docker build -f env/dev/Dockerfile -t $(IMAGE_DEV) .
+	docker build -f Dockerfile -t $(IMAGE_PROD) .
 
 docker-upload: docker-build
-	docker push $(IMAGE_NAME_DEV)
+	docker push $(IMAGE_DEV)
+	docker push $(IMAGE_PROD)
 
 docker-doctest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test docs"
 
 docker-fasttest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test fast"
 
 docker-longtest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test long"
 
 docker-alltest: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test all --generate -n1"
 
 docker-nightly: docker-decrypt
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test nightly --generate -n1"
 
 docker-monday: docker-decrypt
@@ -52,13 +54,13 @@ docker-monday: docker-decrypt
 		-v $(CURDIR):/var/workdir \
 		-e HOVERPOWER_STORE=/var/workdir/hoverpower/repo \
 		-e MONDAY=1 \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw test all -n4"
 
 docker-lint: docker-build
 	docker run\
 		-v $(CURDIR):/var/workdir \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"baw lint all"
 
 docker-decrypt: docker-build
@@ -66,7 +68,7 @@ docker-decrypt: docker-build
 		-v $(CURDIR):/var/workdir \
 		-e HOVERPOWER_STORE=/var/workdir/hoverpower/repo \
 		-e HOVERPOWER_SECRET \
-		$(IMAGE_NAME_DEV) \
+		$(IMAGE_DEV) \
 		"powerdownload && powerdecrypt"
 
 docker-release: docker-build
@@ -76,7 +78,7 @@ docker-release: docker-build
 		docker run \
 			-v $(CURDIR):/var/workdir \
 			-e GH_TOKEN \
-			$(IMAGE_NAME_DEV) \
+			$(IMAGE_DEV) \
 			"baw release --no_test --no_linter"; \
 	fi
 
