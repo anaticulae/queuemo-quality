@@ -1,0 +1,40 @@
+name: release_train
+services:
+    view:
+        image: ghcr.io/anaticulae/viewo:e3b1839
+        environment:
+            PORT: 5000
+            ADMIN_HELPDESK: /data/helpdesk
+        ports:
+            - 8080:5000
+        volumes:
+            - "shared_space:/data/shared"
+            - "shared_ready:/data/shared/ready"
+            - "shared_todo:/data/shared/todo"
+            - "helpdesk:/data/helpdesk"
+    worker:
+        image: ghcr.io/anaticulae/queuemo-prod:6f6c2c1
+        volumes:
+            - "shared_space:/data/shared"
+            - "shared_ready:/data/shared/ready"
+            - "shared_todo:/data/shared/todo"
+    helpdesk:
+        image: ghcr.io/anaticulae/viewo_helpdesk:3828bc6
+        environment:
+            ADMIN_HELPDESK: /data/helpdesk
+        ports:
+            - 8101:5000
+        volumes:
+            - "helpdesk:/data/helpdesk"
+    qcon:
+        image: ghcr.io/anaticulae/qcon:7646be0
+        ports:
+            - 8100:8100
+        volumes:
+            - "cached:/var/cached"
+volumes:
+    shared_space:
+    shared_ready:
+    shared_todo:
+    helpdesk:
+    cached:

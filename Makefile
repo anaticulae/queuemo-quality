@@ -75,3 +75,9 @@ docker-release: docker-build
 			$(IMAGE_NAME) \
 			"baw release --no_test --no_linter"; \
 	fi
+
+train-start:
+	docker compose -f env/release.yml up -d --build
+
+train-stop:
+	docker compose -f env/release.yml down
