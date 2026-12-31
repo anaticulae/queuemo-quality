@@ -9,7 +9,7 @@
 
 FROM ghcr.io/anaticulae/baw:v1.91.3-python
 
-ENV HOVERPOWER_STORE=/var/workdir/hoverpower/repo
+ENV HOVERPOWER_STORE=/workspace/hoverpower/repo
 
 RUN apt-get update && apt-get install -y \
     curl \
@@ -28,6 +28,6 @@ COPY . /var/install
 
 RUN pip install .
 
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]
