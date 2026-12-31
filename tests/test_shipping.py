@@ -12,21 +12,19 @@ import pytest
 import utilo
 import utilotest
 
-import tests.conftest
 import train.loco
 import train.performance
 
 
 @utilotest.longrun
-@pytest.mark.parametrize('public', [
-    pytest.param(True, id='public'),
-    pytest.param(False, id='private'),
+@pytest.mark.parametrize('public, port', [
+    pytest.param(True, 9000, id='public'),
+    pytest.param(False, 9001, id='private'),
 ])
-def test_publish(public, td):
-    freeport = tests.conftest.find_free_port()
+def test_publish(public, port, td):
     locomotive = train.loco.create(
         root=td.tmpdir,
-        port=freeport,
+        port=port,
         runtime=5,
     )
     locomotive.start()
@@ -37,7 +35,7 @@ def test_publish(public, td):
         train.performance.upload(
             file=file,
             public=public,
-            port=freeport,
+            port=port,
         )
         # wait for publishing
         result = locomotive.wait(seconds=5)
