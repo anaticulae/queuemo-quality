@@ -39,7 +39,7 @@ content-type = "text/markdown"
 dev = [
     "hoverpower==1.8.2",
     "utilotest==1.2.0",
-    "viewo==2.31.3",
+    "viewo[production]==2.31.3",
 ]
 
 [project.urls]
