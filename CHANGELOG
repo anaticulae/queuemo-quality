@@ -1,6 +1,42 @@
 # CHANGELOG
 
 
+## v1.1.1 (2027-01-01)
+
+### Bug Fixes
+
+- **train**: Use testing mode instead of gunicorn
+  ([`d791d4d`](https://github.com/anaticulae/queuemo-quality/commit/d791d4d3996dbacee5d279017ca00e059bd0b761))
+
+### Chores
+
+- **docker**: Add missing files
+  ([`917b3e7`](https://github.com/anaticulae/queuemo-quality/commit/917b3e75ad122e739cbbd79c78352d490382db24))
+
+- **docker**: Do not copy downloaded data into dev container
+  ([`4dd5106`](https://github.com/anaticulae/queuemo-quality/commit/4dd51067036dde824af2d67c05e101216af085f1))
+
+- **docker**: Upgrade docker base images
+  ([`c4766a2`](https://github.com/anaticulae/queuemo-quality/commit/c4766a2e079512b5c273b4325feae2188a90a63d))
+
+- **github**: Upgrade recipes
+  ([`8f74977`](https://github.com/anaticulae/queuemo-quality/commit/8f749772bf9a5b1a00899267f03d7f1dd13a6a1e))
+
+- **make**: Adjust workspace
+  ([`21d82f2`](https://github.com/anaticulae/queuemo-quality/commit/21d82f2300e337e96067d84be0b8fad66324a60a))
+
+- **pyproject**: Ensure that gunicorn is installed
+  ([`1b5b0ae`](https://github.com/anaticulae/queuemo-quality/commit/1b5b0aeba860fff46f370788b34f478a69868579))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`5d8eacd`](https://github.com/anaticulae/queuemo-quality/commit/5d8eacdf8d36c6d17e94d78dc7b8376c5f38f7f1))
+
+### Testing
+
+- **fix**: Use fixed ports for testing
+  ([`55b4bc4`](https://github.com/anaticulae/queuemo-quality/commit/55b4bc4e554c010b34560f5d7a9f488955692358))
+
+
 ## v1.1.0 (2026-11-27)
 
 ### Chores
