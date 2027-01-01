@@ -32,12 +32,12 @@ def main():
     host = train.DEV_SERVER_URL
     if args['host']:
         host = args['host']
-    upload(
+    success = upload(
         jobs=jobs,
         port=port,
         host=host,
     )
-    return utilo.SUCCESS
+    return success
 
 
 def create():
@@ -144,17 +144,23 @@ def file_select(path: str) -> list:
     return [utilo.make_absolute(path)]
 
 
-def upload(jobs, port, host):
+def upload(jobs, port, host) -> int:
     utilo.log(f'publish to port: {port}')
     utilo.log(f'publish to host: {host}')
+    failure = utilo.SUCCESS
     for path in jobs:
         utilo.log(f'upload: {path}')
+        if not utilo.exists(path):
+            utilo.error(f'does not exists: {path}')
+            failure += 1
+            continue
         train.performance.upload(
             path,
             server=host,
             port=port,
             public=True,
         )
+    return failure
 
 
 def newest(count: int = 10) -> list:
