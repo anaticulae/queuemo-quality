@@ -1,6 +1,19 @@
 # CHANGELOG
 
 
+## v1.2.0 (2027-01-01)
+
+### Chores
+
+- **requirements**: Upgrade pyproject.toml
+  ([`bd32c25`](https://github.com/anaticulae/queuemo-quality/commit/bd32c2519bf6e92d78d9db8c8f63a58e4920f465))
+
+### Features
+
+- **pusher**: Fail pusher and inform that required resource does not exist
+  ([`d9ffdbc`](https://github.com/anaticulae/queuemo-quality/commit/d9ffdbc20edd4ee771aa3d71178a110928626a2c))
+
+
 ## v1.1.1 (2027-01-01)
 
 ### Bug Fixes
