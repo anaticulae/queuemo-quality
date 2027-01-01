@@ -14,10 +14,10 @@ authors = [
     { name = "Helmut Konrad Schewe", email = "helmutus@outlook.com" },
 ]
 dependencies = [
-    "configos>=1.0.4,<2.0.0",
+    "configos>=1.2.2,<2.0.0",
     "protoerror>= 3.20.4,<4.0.0",
-    "queuemo>=1.28.1,<2.0.0",
-    "utilo>=2.112.3,<3.0.0",
+    "queuemo>=1.30.2,<2.0.0",
+    "utilo>=2.113.0,<3.0.0",
 ]
 keywords = []
 classifiers = [
@@ -37,9 +37,9 @@ content-type = "text/markdown"
 
 [project.optional-dependencies]
 dev = [
-    "hoverpower==1.8.1",
-    "utilotest==1.1.1",
-    "viewo==2.31.1",
+    "hoverpower==1.8.2",
+    "utilotest==1.2.0",
+    "viewo[production]==2.31.3",
 ]
 
 [project.urls]

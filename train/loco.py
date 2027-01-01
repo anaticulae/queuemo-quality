@@ -74,7 +74,7 @@ class Locomotive:
         env['SHARED_READY'] = str(ready)
         env['SHARED_TMP'] = str(tmp)
 
-        cmd = f'viewo --port {self.port} -VVV'.split()
+        cmd = f'viewo --port {self.port} --debug -VVV'.split()
         # HINT: DO NOT USE WITH TO AVOID WAITING PROBLEM
         # pylint:disable=R1732
         self.viewo = subprocess.Popen(  # nosec
