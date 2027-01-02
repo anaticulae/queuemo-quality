@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.2.1 (2027-01-02)
+
+### Deps
+
+- **dependabot**: Bump the all-dependencies group across 1 directory with 2 updates
+  ([`7318f40`](https://github.com/anaticulae/queuemo-quality/commit/7318f401c35bd96fc96bd993339e8945045fd849))
+
+
 ## v1.2.0 (2027-01-01)
 
 ### Chores
